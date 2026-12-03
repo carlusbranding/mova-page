@@ -1,0 +1,20 @@
+name: Extrair mova-site.zip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair pastas css, js e assets para a raiz
+        run: |
+          unzip -q -o mova-site.zip -d /tmp/x
+          git rm -q -f --ignore-unmatch css
+          cp -r /tmp/x/mova-site/css /tmp/x/mova-site/js /tmp/x/mova-site/assets .
+          git rm -q mova-site.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Adiciona css, js e assets extraidos do mova-site.zip"
+          git push
